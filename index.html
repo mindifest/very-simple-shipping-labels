@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Labels</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 0 3mm;
+            margin: auto;
+            max-width: 210mm;
+            max-height: 297mm;
+        }
+
+        .label {
+            display: flex;
+            align-items: center;
+            padding: 5px 16px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            cursor: move;
+            width: 2.625in !important;
+            height: 1in !important;
+            box-shadow: none;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .label img {
+            max-width: 88px;
+            max-height: 88px;
+            margin-right: 16px;
+        }
+
+        .label .text-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label .name {
+            font-weight: 900;
+            margin-bottom: 0.2em;
+            font-size: 1.1em;
+        }
+
+        .label .phone, .label .fax {
+            margin-top: 0.4em;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+        }
+
+        .label .phone::before {
+            content: "☎ ";
+            margin-right: 5px;
+        }
+        
+        .label .fax::before {
+            content: "📠 ";
+            margin-right: 5px;
+        }
+
+        .label.empty {
+            background-color: #eee;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .grid-container,
+            .grid-container * {
+                visibility: visible;
+            }
+
+            .grid-container {
+                margin: 12.5mm 0 auto 0;
+                padding: 0;
+            }
+
+            .label {
+                border: none;
+            }
+
+            h1 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Address Labels</h1>
+    <div class="grid-container" id="grid-container"></div>
+    <script>
+        fetch('addresses.json')
+            .then(response => response.json())
+            .then(addresses => {
+                const gridContainer = document.getElementById("grid-container");
+                const totalSlots = 30;
+                const activeAddresses = addresses.filter(address => address.active);
+
+                for (let i = 0; i < totalSlots; i++) {
+                    const labelDiv = document.createElement('div');
+                    labelDiv.classList.add('label');
+                    labelDiv.setAttribute('draggable', true);
+                    labelDiv.setAttribute('data-index', i);
+                    labelDiv.addEventListener('dragstart', handleDragStart);
+                    labelDiv.addEventListener('dragover', handleDragOver);
+                    labelDiv.addEventListener('drop', handleDrop);
+
+                    if (i < activeAddresses.length) {
+                        labelDiv.innerHTML = formatAddress(activeAddresses[i]);
+                    } else {
+                        labelDiv.classList.add('empty');
+                    }
+                    gridContainer.appendChild(labelDiv);
+                }
+            });
+
+        function formatAddress(address) {
+            let html = `<div class="text-content">`;
+            if (address.icon) {
+                html = `<img src="icons/${address.icon}" alt="icon">` + html;
+            }
+            html += `<div class="name">${address.name}</div>`;
+            if (address.name2) html += `${address.name2}<br>`;
+            html += `${address.street}<br>`;
+            if (address.street2) html += `${address.street2}<br>`;
+            html += `${address.city}, ${address.state} ${address.zip}`;
+            if (address.phone) html += `<div class="phone">${address.phone}</div>`;
+            if (address.fax) html += `<div class="fax">${address.fax}</div>`;
+            html += `</div>`;
+            return html;
+        }
+
+        let draggedElement = null;
+
+        function handleDragStart(e) {
+            draggedElement = e.target;
+            setTimeout(() => {
+                draggedElement.style.visibility = "hidden";
+            }, 0);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const target = e.target;
+            if (target.classList.contains('label') && target.classList.contains('empty')) {
+                moveToEmpty(draggedElement, target);
+            }
+            draggedElement.style.visibility = "visible";
+            draggedElement = null;
+        }
+
+        function moveToEmpty(label, emptyLabel) {
+            emptyLabel.innerHTML = label.innerHTML;
+            emptyLabel.classList.remove('empty');
+            label.innerHTML = "";
+            label.classList.add('empty');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+/icons/
+!/icons/my-logo.png
+/node_modules
+/addresses.json
+npm-debug.log
+yarn-error.log
+/.vscode
+/*.code-workspace

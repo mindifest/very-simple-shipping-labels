@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Alice Wonder",
+        "street": "123 Fairy Tale Lane",
+        "extra": "Apartment 42B",
+        "city": "Storybrook",
+        "state": "NY",
+        "zip": "12345-6789",
+        "phone": "(555) 123-4567",
+        "icon": "my-logo.png",
+        "active": true
+    },
+    {
+        "name": "Bob Builder",
+        "street": "456 Construction Ave",
+        "city": "Bricktown",
+        "state": "CA",
+        "zip": "98765",
+        "active": false,
+        "_comment": "Old customer – keep for records"
+    }
+]
