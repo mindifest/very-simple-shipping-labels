@@ -73,9 +73,9 @@ That's it!
 These are standard US-letter size sheets with 30 labels (1" × 2-5/8", same layout as Avery 5160 / 8160).
 
 **Amazon (fast shipping in most countries):**
-- [Avery-compatible Easy Peel, 750 labels (25 sheets)](https://www.amazon.com/Permanent-Adhesive-Shipping-Labels-Sheet/dp/B083YZR2JH)
-- [Generic matte white, 3,000 labels (100 sheets)](https://www.amazon.com/30-UP-Address-Labels-Inkjet-Printers/dp/B07ZLPMR19)
-- [Another highly-rated 3,000-label pack](https://www.amazon.com/LabelMore-Labels-Shipping-Address-Printers/dp/B09874PL1W)
+- [FungLam 1" x 2-5/8" Shipping Address Labels  (900 labels)](https://www.amazon.com/FungLam-Shipping-Address-Stickers-Printable/dp/B0C2P8YTW2?tag=mindifest-20)
+- [Avery Easy Peel Printable Address Labels with Sure Feed (750 labels)](https://www.amazon.com/Avery-Address-Printers-Permanent-Adhesive/dp/B00004Z5SM?tag=mindifest-20)
+- [Another highly-rated 3,000-label pack](https://www.amazon.com/LabelMore-Labels-Shipping-Address-Printers/dp/B09874PL1W?tag=mindifest-20)
 
 ### Tips
 
