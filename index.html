@@ -94,6 +94,10 @@
                 border: none;
             }
 
+            .label.empty {
+                visibility: hidden;
+            }
+
             h1 {
                 display: none;
             }
@@ -120,6 +124,7 @@
                     labelDiv.addEventListener('dragstart', handleDragStart);
                     labelDiv.addEventListener('dragover', handleDragOver);
                     labelDiv.addEventListener('drop', handleDrop);
+                    labelDiv.addEventListener('dragend', handleDragEnd);
 
                     if (i < activeAddresses.length) {
                         labelDiv.innerHTML = formatAddress(activeAddresses[i]);
@@ -150,6 +155,7 @@
 
         function handleDragStart(e) {
             draggedElement = e.target;
+            draggedElement.setAttribute('data-dropped', 'false');
             setTimeout(() => {
                 draggedElement.style.visibility = "hidden";
             }, 0);
@@ -161,12 +167,29 @@
 
         function handleDrop(e) {
             e.preventDefault();
-            const target = e.target;
-            if (target.classList.contains('label') && target.classList.contains('empty')) {
-                moveToEmpty(draggedElement, target);
+            const target = e.target.closest('.label');
+            if (target) {
+                draggedElement.setAttribute('data-dropped', 'true');
+                if (target.classList.contains('empty') && target !== draggedElement) {
+                    moveToEmpty(draggedElement, target);
+                }
             }
-            draggedElement.style.visibility = "visible";
-            draggedElement = null;
+            if (draggedElement) {
+                draggedElement.style.visibility = "visible";
+                draggedElement = null;
+            }
+        }
+
+        function handleDragEnd(e) {
+            if (draggedElement && draggedElement.getAttribute('data-dropped') === 'false') {
+                // Dragged off the sheet, make it empty
+                draggedElement.innerHTML = "";
+                draggedElement.classList.add('empty');
+            }
+            if (draggedElement) {
+                draggedElement.style.visibility = "visible";
+                draggedElement = null;
+            }
         }
 
         function moveToEmpty(label, emptyLabel) {
