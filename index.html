@@ -12,6 +12,41 @@
 
         h1 {
             text-align: center;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-link {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .print-button {
+            position: absolute;
+            top: 0;
+            right: 10px;
+        }
+
+        .print-button button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .print-button button:hover {
+            background-color: #0056b3;
         }
 
         .grid-container {
@@ -106,7 +141,14 @@
 </head>
 
 <body>
-    <h1>Address Labels</h1>
+    <h1>
+        <a href="envelopes.html" class="nav-link">Envelopes</a>
+        <span>Address Labels</span>
+        <div></div>
+    </h1>
+    <div class="print-button">
+        <button onclick="window.print()">Print</button>
+    </div>
     <div class="grid-container" id="grid-container"></div>
     <script>
         fetch('addresses.json')
